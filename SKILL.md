@@ -48,6 +48,7 @@ version: 2.1.0
 
 ### 前提ツール
 - `yt-dlp`（必須・APIキー不要で字幕/コメント/サムネを取得）
+  - 作業開始時に `yt-dlp --version` で確認する。無ければ、何を入れるかユーザーに一言伝えてから入れる（Mac: `brew install yt-dlp`／Windows: `winget install yt-dlp.yt-dlp`／共通: `pip install -U yt-dlp`）。取得に失敗したら `yt-dlp -U` で更新してから再試行する
 - `ffmpeg` ＋ `faster_whisper`（字幕の無い動画だけ文字起こし補完）
 
 ### 使い方

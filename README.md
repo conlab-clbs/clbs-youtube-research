@@ -23,6 +23,19 @@ YouTubeチャンネルの**異常値（バズ動画）をリサーチ・モデ�
 | `03_competitor_benchmark.md` | 競合ベンチマークと差分 |
 | `04_research_summary.yaml` | 後続スキルへの統合サマリ（単一定義源） |
 
+## 動作環境（最初に1回だけ入れるもの）
+
+`git clone` でスキルを入れただけでは、下のソフトは入りません。Claude Code に「clbs-youtube-research に必要なソフトを確認して、無いものは入れて」と頼めば、確認から導入まで進めます。
+
+| ソフト | 必須 | 用途 | 入れ方の例 |
+|---|---|---|---|
+| Python 3.9 以上 | 必須 | `_tools/ingest.py` を動かす | Mac: `brew install python` ／ Windows: `winget install Python.Python.3.12` |
+| yt-dlp | 必須 | 字幕・コメント・サムネ・再生数の取得（APIキー不要） | Mac: `brew install yt-dlp` ／ Windows: `winget install yt-dlp.yt-dlp` ／ 共通: `pip install -U yt-dlp` |
+| ffmpeg | 任意 | 字幕の無い動画の文字起こし補完 | Mac: `brew install ffmpeg` ／ Windows: `winget install Gyan.FFmpeg` |
+| faster-whisper | 任意 | 同上 | `pip install faster-whisper` |
+
+yt-dlp は YouTube 側の変更で動かなくなることがあります。取得に失敗したら、まず `yt-dlp -U`（または `pip install -U yt-dlp`）で最新にしてください。
+
 ## 使い方
 
 Claude Code でこのスキルを入れた状態で「YouTubeリサーチして」「このチャンネル分析して」「競合リサーチ」などと話しかけると起動します。
