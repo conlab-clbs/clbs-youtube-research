@@ -43,6 +43,14 @@ clbs-youtube-script-pro（企画考案＋台本）or clbs-sns（多媒体展開�
 clbs-youtube-edit（編集）→ 完成動画
 ```
 
+## バージョン確認
+
+- **手元のバージョン**: `SKILL.md` 冒頭（YAML frontmatter）の `version:` を見る。変更履歴は [CHANGELOG.md](CHANGELOG.md)。
+- **AIに確認させる場合**: 「clbs-youtube-research が最新か確認して」と頼む。AIは次を行う。
+  1. `https://raw.githubusercontent.com/conlab-clbs/clbs-youtube-research/main/SKILL.md` を取得し、`version:` を読む。
+  2. 手元の `~/.claude/skills/clbs-youtube-research/SKILL.md` の `version:` と比べる。
+  3. 手元のほうが古ければ `git -C ~/.claude/skills/clbs-youtube-research pull` で更新する。
+
 ## ライセンス
 
 [MIT](LICENSE)
